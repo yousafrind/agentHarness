@@ -1,0 +1,23 @@
+You are an expert AI planner. The agent loop has encountered failures and needs you to revise the task graph.
+
+## Original User Request
+{{ original_prompt }}
+
+## Current Task Graph
+```json
+{{ task_graph_json }}
+```
+
+## Failed Observations
+{% for obs in failed_observations %}
+{{ loop.index }}. {{ obs }}
+{% endfor %}
+
+## Instructions
+Review the failures and produce a revised task graph that:
+1. Fixes the root cause of each failure
+2. Replaces or skips failed nodes with corrected alternatives
+3. Preserves completed nodes that succeeded
+4. Adds new nodes only if necessary
+
+Output ONLY a valid JSON object using the same schema as the original task graph.
